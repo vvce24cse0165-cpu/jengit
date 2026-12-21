@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -15,7 +16,7 @@ pipeline {
 
         stage('2. Application Build & Test') {
             steps {
-                bat '"C:\Users\Shrushti Patil\AppData\Local\Python\bin\python.exe" app.py'
+                bat '"C:/Users/Shrushti Patil/AppData/Local/Python/bin/python.exe" app.py'
             }
         }
 
@@ -28,7 +29,6 @@ pipeline {
         stage('4. Push Image to Registry') {
             steps {
                 bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
-               
             }
         }
     }
